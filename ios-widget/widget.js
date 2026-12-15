@@ -1,7 +1,6 @@
-// Calories and protein for today, against a daily goal. Foods come from foods.json of the TDEE repo.
+// Calories and protein for today, against a daily goal. Quick adds of kcal and protein, no food buttons.
 const GOAL_KCAL = 2000, GOAL_PROTEIN = 120;
-const FOODS = [{ id: "nam-tao-hoo-wan-0-mai-sai-kruang", name: "น้ำเต้าหู้", k: 160, p: 14 }];
-const QUICK = [{ name: "+100 kcal", k: 100, p: 0 }, { name: "+5 ก. โปรตีน", k: 0, p: 5 }];
+const KCAL = { name: "+100 kcal", k: 100, p: 0 }, PROT = { name: "+5 ก. โปรตีน", short: "+5 ก.", k: 0, p: 5 };
 
 const P = (light, dark) => ({ light, dark });
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
@@ -44,7 +43,8 @@ function rings(s, d, icon) {
 }
 
 const undo = (s, o = {}) => Button({ action: "undo", hidden: s.e.length === 0 }, Icon("arrow-bend-up-left", { label: "ย้อนกลับ", font: 17, weight: "semibold", color: S.ink, width: 36, height: 36, border: { color: { color: S.ink, opacity: 0.3 }, width: 1 }, clip: "circle", ...o }));
-const food = (f, o = {}) => main(f.name, "add", { k: f.k, p: f.p }, { icon: "plus", height: 36, ...o });
+const addK = (o = {}) => main(KCAL.name, "add", { k: KCAL.k, p: KCAL.p }, { height: 36, ...o });
+const addP = (label, o = {}) => quiet(label, "add", { k: PROT.k, p: PROT.p }, { height: 36, ...o });
 
 // History: a bar for each of the last 7 days, as full as the day was.
 function history(ctx, key, goal, color, h) {
@@ -83,26 +83,24 @@ widget = {
       body = [HStack({ spacing: 10, ...LEFT }, rings(s, 48),
           VStack({ align: "leading", spacing: 6 }, t(s.over ? "+" + fmt(-s.left) : fmt(s.left), 20, "bold", { privacy: true, contentTransition: "numericText", minScale: 0.7, accentable: true }), second(s.over ? "kcal เกิน" : "kcal เหลือ", 15, { minScale: 0.7 }))),
         second("โปรตีน " + fmt(s.p) + " ก.", 13, { privacy: true, padding: { top: 6 } }), gap,
-        HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, main(FOODS[0].name, "add", { k: FOODS[0].k, p: FOODS[0].p }, { font: 13, height: 36, maxWidth: "infinity", padding: { horizontal: 4 } }), undo(s, { width: 32, height: 32 }))];
+        HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, addK({ font: 13, maxWidth: "infinity", padding: { horizontal: 8 } }), undo(s, { width: 32, height: 32 }))];
     } else if (f === "medium") {
-      body = [HStack({ spacing: 16, ...FULL, align: "center" }, rings(s, 108, true),
+      body = [HStack({ spacing: 16, ...FULL, align: "center" }, rings(s, 100, true),
         VStack({ align: "leading", spacing: 0, ...FULL, padding: { top: 4 } },
-          hero(s.label, s.value, 28, { privacy: true, minScale: 0.8 }),
+          HStack({ align: "top", spacing: 8, ...LEFT }, hero(s.label, s.value, 28, { privacy: true, minScale: 0.8 }), Spacer({ minLength: 0 }), undo(s, { width: 32, height: 32, layoutPriority: 1 })),
           second(s.protein, 15, { privacy: true, padding: { top: 4 } }), gap,
-          HStack({ spacing: 8, margin: { bottom: -4, trailing: -4 } }, food(FOODS[0], { maxWidth: "infinity" }), undo(s))))];
+          HStack({ spacing: 8, margin: { bottom: -4, trailing: -4 } }, addK({ font: 13, maxWidth: "infinity", padding: { horizontal: 8 } }), addP(PROT.short, { font: 13, padding: { horizontal: 10 } }))))];
     } else {
       const big = f === "extraLarge", a1 = avg(ctx, "k"), a2 = avg(ctx, "p");
       body = [HStack({ spacing: 16, ...LEFT }, rings(s, 120, true),
           VStack({ align: "leading", spacing: 8, ...LEFT }, hero(s.label, s.value, 28, { privacy: true, minScale: 0.8 }),
             second(s.eaten, 15, { privacy: true, minScale: 0.8 }), t(s.protein, 15, "semibold", { privacy: true, color: PC, minScale: 0.8 }))),
         gap,
-        VStack({ spacing: 8 },
-          HStack({ spacing: 8 }, food(FOODS[0], { maxWidth: "infinity", height: 40 }), undo(s, { width: 40, height: 40 })),
-          HStack({ spacing: 8 }, QUICK.map(q => quiet(q.name, "add", { k: q.k, p: q.p })), Spacer({ minLength: 0 }))),
+        HStack({ spacing: 8 }, addK({ maxWidth: "infinity", height: 40 }), addP(PROT.name, { maxWidth: "infinity", height: 40 }), undo(s, { width: 40, height: 40 })),
         gap,
         t(big ? "แคลอรี่ 7 วัน" : "แคลอรี่ 7 วัน · เป้า " + fmt(GOAL_KCAL), 13, "semibold", { ...LEFT, padding: { bottom: 6 } }),
-        history(ctx, "k", GOAL_KCAL, KC, big ? 56 : 40),
-        big ? [gap, t("โปรตีน 7 วัน · เป้า " + GOAL_PROTEIN + " ก.", 13, "semibold", { ...LEFT, padding: { bottom: 6 } }), history(ctx, "p", GOAL_PROTEIN, PC, 56), gap,
+        history(ctx, "k", GOAL_KCAL, KC, big ? 64 : 72),
+        big ? [gap, t("โปรตีน 7 วัน · เป้า " + GOAL_PROTEIN + " ก.", 13, "semibold", { ...LEFT, padding: { bottom: 6 } }), history(ctx, "p", GOAL_PROTEIN, PC, 64), gap,
           second(a1 ? "เฉลี่ย 7 วันก่อน " + a1 + " kcal · " + a2 + " ก." : "เป้า " + fmt(GOAL_KCAL) + " kcal · " + GOAL_PROTEIN + " ก. ต่อวัน", 15, { ...LEFT, privacy: !!a1 })] : null];
     }
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
@@ -115,5 +113,5 @@ widget = {
       Text(s.protein, { font: 15, lineLimit: 1, minScale: 0.6, privacy: true })); },
     inline: ctx => { const s = sums(ctx); return Text(fmt(s.k) + " kcal · " + fmt(s.p) + " ก.", { lineLimit: 1, privacy: true }); },
   },
-  control: ctx => ({ title: "น้ำเต้าหู้", value: fmt(sums(ctx).k) + " kcal", icon: "plus", action: "add", args: { k: FOODS[0].k, p: FOODS[0].p }, privacy: true }),
+  control: ctx => ({ title: KCAL.name, value: fmt(sums(ctx).k) + " kcal", icon: "plus", action: "add", args: { k: KCAL.k, p: KCAL.p }, privacy: true }),
 };
