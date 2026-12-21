@@ -1,0 +1,49 @@
+{
+  "scans": [
+    {
+      "scan_time_utc": "2026-12-21T01:56Z",
+      "scan_time_local": "2026-12-21T08:56+07:00",
+      "source": "Boditrax",
+      "measurements": {
+        "BodyWeight": 72.4,
+        "FatPercentage": 20.5,
+        "FatMass": 14.8,
+        "FatFreeMass": 57.6,
+        "MuscleMass": 54.6,
+        "MuscleScore": 1,
+        "BoneMass": 3,
+        "WaterMass": 40.3,
+        "BodyMassIndex": 25.1,
+        "VisceralFatRating": 11,
+        "BasalMetabolicRatekJ": 6648,
+        "BmrScore": 9,
+        "MetabolicAge": 33,
+        "Age": 47,
+        "Height": 170,
+        "LegMuscleScore": 99,
+        "ExtraCellularWaterMass": 15.8,
+        "IntraCellularWaterMass": 24.5,
+        "TrunkFatMass": 8.3,
+        "TrunkMuscleMass": 28.1,
+        "LeftArmFatMass": 0.6,
+        "LeftArmMuscleMass": 2.7,
+        "RightArmFatMass": 0.6,
+        "RightArmMuscleMass": 2.9,
+        "LeftLegFatMass": 2.6,
+        "LeftLegMuscleMass": 10.2,
+        "RightLegFatMass": 2.7,
+        "RightLegMuscleMass": 10.7,
+        "RightLegMuscleMassScore": 2,
+        "PhaseAngleRightLegLeftLeg": -6.8,
+        "PhaseAngleLeftLegLeftArm": -6.3,
+        "PhaseAngleRightLeg": -6.9,
+        "PhaseAngleLeftLeg": -6.5,
+        "PhaseAngleRightArm": -6.7,
+        "PhaseAngleLeftArm": -6.3,
+        "BasalMetabolicRateKcal": 1589,
+        "Gender": 1,
+        "BoditraxScore": 812
+      }
+    }
+  ]
+}
