@@ -25,3 +25,11 @@ Body-composition scans (Boditrax), newest last. Each entry:
 | `scan_time_local` | Scan time (Asia/Bangkok, UTC+7) |
 | `source` | Device / export source |
 | `measurements` | Named measurements from the export, e.g. `BodyWeight` (kg), `FatPercentage` (%), `MuscleMass` (kg), `VisceralFatRating`, `BasalMetabolicRatekJ`, `BasalMetabolicRateKcal`, `MetabolicAge`, segmental fat/muscle (kg), phase angles (°) |
+
+### Importing scans
+
+```
+python3 import_boditrax.py BoditraxAccount_YYYYMMDD_HHMMSS.csv
+```
+
+Reads the "User Scan Details" section of a Boditrax account export and merges it into `scans.json` by scan time (new scans added, existing ones updated, sorted oldest first). Unnamed numeric measurement codes are skipped, except `140` (BMR in kcal). Personal details and login history are not imported.
